@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      :root {
+        --color-blue: #00bae2;
+      }
+      .pricing_model-range__progress,
+      .pricing_model-range__progress-main {
+        border-radius: 1rem;
+        bottom: 0;
+        left: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+      }
+
+      .pricing_model-range {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        visibility: hidden;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .pricing_model-range__input {
+        left: 0;
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+      }
+      .pricing_model-range__track {
+        background-color: #f3f3f3;
+        border-radius: 1rem;
+        height: 5px;
+        position: relative;
+        width: 100%;
+      }
+      .pricing_model-range__input:focus + .pricing_model-range__track {
+        outline: auto 0.25rem;
+        outline-offset: 0.25rem;
+      }
+      .pricing_model-range__progress {
+        overflow: hidden;
+      }
+
+      .pricing_model-range__progress-gradient {
+        background: linear-gradient(89.99deg, #1d4afe 0.01%, #00ccff 98.67%);
+        border-radius: 1rem;
+        bottom: 0;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: 0; 
+      }
+      input {
+        font-family: inherit;
+        font-size: 100%;
+        line-height: 1.15;
+        margin: 0;
+      }
+      button,
+      input {
+        overflow: visible;
+      }
+      button,
+      select {
+        text-transform: none;
+      }
+      .pricing_model-range__thumb {
+        height: max(1rem, min(0.970874vw + 0.772451rem, 1.9375rem));
+        position: absolute;
+        top: -2.5px;
+        width: max(1rem, min(0.970874vw + 0.772451rem, 1.9375rem));
+      }
+      .pricing_model-range__marker {
+        bottom: calc(100% + 0.5rem);
+        color: var(--color-just-black);
+        font-size: max(1rem, min(0.38835vw + 0.908981rem, 1.375rem));
+        font-weight: 600;
+        left: 50%;
+        letter-spacing: -0.01em;
+        line-height: 1;
+        position: absolute;
+        text-align: center;
+        transform: translateX(-50%);
+        transform-origin: 50% 100%;
+      }
+      .pricing_model > div {
+        width: 100%;
+      }
+      .pricing_model-range__marker svg {
+        height: auto;
+        width: 2.54545em;
+      }
+      .pricing_model-range__value {
+        left: 0;
+        position: absolute;
+        right: 0;
+        top: 0.8em;
+      }
+
+      .pricing_model {
+        align-items: center;
+        background-color: var(--demo-background);
+        border-radius: max(0.5rem, min(0.517799vw + 0.378641rem, 1rem));
+        display: flex;
+        justify-content: center;
+        padding: max(1rem, min(2.0712vw + 0.514563rem, 3rem));
+        transition: background-color 0.3s var(--ease-in-out);
+        margin-top: 30vh;
+      }
+      .pricing_track--numbers {
+        width: 100%;
+      }
+      .numbers_inner {
+        position: relative;
+        width: 100%;
+      }
+      .track_numbers {
+        font-size: 0.875rem;
+        color: #333;
+        position: absolute;
+        top: 0;
+        transform: translateX(-50%);
+      }
+      .track_numbers.active {
+        background: linear-gradient(90deg, #00ccff 0%, #1d4afe 100%);
+        background-clip: border-box;
+        background-clip: border-box;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pricing_model pricing_model--range">
+      <div class="pricing_model-range" data-block="pricing_model-range">
+        <input
+          id="pricing_model-range-input"
+          class="pricing_model-range__input"
+          type="range"
+          min="1"
+          max="100"
+          step="1"
+          value="1"
+        />
+        <div id="pricing_model-range-track" class="pricing_model-range__track">
+          <div class="pricing_model-range__progress">
+            <div class="pricing_model-range__progress-main">
+              <div
+                id="pricing_model-range-progress"
+                class="pricing_model-range__progress-gradient"
+              ></div>
+            </div>
+          </div>
+          <div
+            id="pricing_model-range-thumb"
+            class="pricing_model-range__thumb"
+            aria-hidden="true"
+          >
+            <div
+              id="pricing_model-range-marker"
+              class="pricing_model-range__marker"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="38"
+                height="45"
+                fill="none"
+                viewBox="0 0 38 45"
+              >
+                <defs>
+                  <linearGradient
+                    id="myGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0.01%" stop-color="#1D4AFE" />
+                    <stop offset="98.67%" stop-color="#00CCFF" />
+                  </linearGradient>
+                </defs>
+                <path
+                  fill="url(#myGradient)"
+                  d="M32.435 5.565c7.42 7.42 7.42 19.45 0 26.87L21.831 43.038a4.004 4.004 0 0 1-5.662 0L5.565 32.435c-7.42-7.42-7.42-19.45 0-26.87 7.42-7.42 19.45-7.42 26.87 0Z"
+                ></path>
+                <path
+                  fill="#ffffff"
+                  d="M34.323 19.003c0 8.462-6.86 15.322-15.323 15.322-8.462 0-15.322-6.86-15.322-15.322C3.678 10.54 10.538 3.68 19 3.68c8.463 0 15.323 6.86 15.323 15.323Z"
+                ></path>
+              </svg>
+              <div
+                id="pricing_model-range-value"
+                class="pricing_model-range__value"
+                style="touch-action: pan-y"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <div class="pricing_track--numbers">
+          <div class="numbers_inner"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+
+    <script>
+     
+      function watchPreferredMotion(callback) {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        if (!prefersReducedMotion) {
+          callback();
+        } else {
+          gsap.set(this.block, { autoAlpha: 1 });
+        }
+      }
+
+  
+      function debounce(func, wait) {
+        let timeout;
+        return function (...args) {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => func.apply(this, args), wait);
+        };
+      }
+
+      class RangeSlider {
+        constructor(block) {
+          this.block = block;
+          this.DOM = {
+            input: this.block.querySelector("#pricing_model-range-input"),
+            track: this.block.querySelector("#pricing_model-range-track"),
+            thumb: this.block.querySelector("#pricing_model-range-thumb"),
+            marker: this.block.querySelector("#pricing_model-range-marker"),
+            value: this.block.querySelector("#pricing_model-range-value"),
+            progress: this.block.querySelector("#pricing_model-range-progress"),
+            numbersInner: this.block.querySelector(".numbers_inner"),
+          };
+
+         
+          this.minBound = () => 0;
+          this.maxBound = () => {
+            const trackWidth = this.DOM.track.clientWidth || 0;
+            const thumbWidth = this.DOM.thumb.clientWidth || 0;
+
+            return trackWidth - thumbWidth * 0.5;
+          };
+
+          // Define GSAP setters
+          this.setMarkerScaleTo = gsap.quickSetter(this.DOM.marker, "css");
+          this.setMarkerScale = (val) => {
+            const scaledValue = gsap.utils.mapRange(1, 100, 1, 1, val);
+            this.setMarkerScaleTo({ scaleX: scaledValue, scaleY: scaledValue });
+          };
+          this.setMarkerRotation = gsap.utils.pipe(
+            gsap.utils.clamp(-500, 500),
+            gsap.utils.mapRange(-500, 500, -45, 45),
+            gsap.quickTo(this.DOM.marker, "rotation", {
+              duration: 1.2,
+              ease: "elastic.out(1.5, 0.4)",
+            })
+          );
+
+          setTimeout(() => {
+            this.initializeSlider();
+            this.buildOn();
+            this.setupDrag();
+            this.initEvents();
+            this.generateNumbers();
+          }, 0);
+        }
+
+        // STEPS 
+        getStepValues() {
+          return [
+            1, 3, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80,
+            85, 90, 95, 100,
+          ];
+        }
+
+        snapToStep(value) {
+          const steps = this.getStepValues();
+          return steps.reduce((prev, curr) =>
+            Math.abs(curr - value) < Math.abs(prev - value) ? curr : prev
+          );
+        }
+
+        initializeSlider() {
+          if (!this.DOM.input || !this.DOM.track || !this.DOM.thumb) return;
+          const value = this.snapToStep(
+            parseInt(this.DOM.input.value, 10) || 1
+          );
+          const progressX = gsap.utils.mapRange(
+            1,
+            100,
+            this.minBound(),
+            this.maxBound(),
+            value
+          );
+          this.setProgressX(progressX);
+          this.setThumbX(progressX);
+          this.setMarkerValue(value);
+          this.setMarkerScale(value);
+          this.updateActiveNumber(value);
+        }
+
+        setMarkerValue(val) {
+          if (this.DOM.value) {
+            this.DOM.value.innerText = val;
+          }
+        }
+
+        setProgressX(x) {
+          if (this.DOM.progress && this.DOM.thumb) {
+            const thumbWidth = this.DOM.thumb.clientWidth || 0;
+            const progressWidth = x + thumbWidth / 2;
+            gsap.set(this.DOM.progress, { width: progressWidth });
+          }
+        }
+
+        setThumbX(x) {
+          if (this.DOM.thumb) {
+            gsap.set(this.DOM.thumb, { x: x });
+          }
+        }
+
+        setupDrag() {
+          if (!this.DOM.thumb || !this.DOM.track) return;
+          const self = this;
+          this.draggable = Draggable.create(this.DOM.thumb, {
+            type: "x",
+            bounds: {
+              minX: self.minBound(),
+              maxX: self.maxBound(),
+            },
+            edgeResistance: 1,
+            onDrag: function () {
+              const velocity = InertiaPlugin.getVelocity(this.target, "x");
+              const rawValue = gsap.utils.mapRange(
+                self.minBound(),
+                self.maxBound(),
+                1,
+                100,
+                this.x
+              );
+              const value = self.snapToStep(rawValue);
+
+              if (this.timeout) {
+                clearTimeout(this.timeout);
+              }
+
+              this.timeout = setTimeout(() => {
+                self.setMarkerRotation(0);
+              }, 100);
+
+              const progressX = gsap.utils.mapRange(
+                1,
+                100,
+                self.minBound(),
+                self.maxBound(),
+                value
+              );
+              self.setProgressX(progressX);
+              self.setThumbX(progressX);
+              self.setMarkerValue(value);
+              self.setMarkerScale(value);
+              self.setMarkerRotation(-velocity);
+              self.updateActiveNumber(value);
+            },
+            onDragEnd: function () {
+              self.setMarkerRotation(0);
+              self.DOM.input.value = Number(self.DOM.value.innerText);
+            },
+          });
+        }
+
+        handleInput(e) {
+          if (!this.DOM.input) return;
+          const rawValue = parseInt(e.target.value, 10);
+          const value = this.snapToStep(rawValue);
+          const progressX = gsap.utils.mapRange(
+            1,
+            100,
+            this.minBound(),
+            this.maxBound(),
+            value
+          );
+          this.setProgressX(progressX);
+          this.setThumbX(progressX);
+          this.setMarkerValue(value);
+          this.setMarkerScale(value);
+          this.updateActiveNumber(value);
+        }
+
+        handleResize() {
+          if (this.draggable && this.draggable[0]) {
+            this.draggable[0].applyBounds({
+              minX: this.minBound(),
+              maxX: this.maxBound(),
+            });
+            this.initializeSlider();
+          }
+        }
+
+        initEvents() {
+          if (this.DOM.input) {
+            this.DOM.input.addEventListener(
+              "input",
+              this.handleInput.bind(this)
+            );
+          }
+          window.addEventListener(
+            "resize",
+            debounce(() => this.handleResize(), 200)
+          );
+        }
+
+        buildOn() {
+          if (!this.block) return;
+          gsap.set(this.block, { autoAlpha: 1 });
+
+          watchPreferredMotion.call(this, () => {
+            gsap
+              .timeline({
+                id: "pricing_model-range-build-on",
+                scrollTrigger: {
+                  trigger: this.block,
+                  start: "top 85%",
+                },
+              })
+              .from(this.DOM.track, {
+                scale: 0,
+                duration: 0.2,
+                ease: "power4.out",
+              })
+              .from(this.DOM.progress, {
+                width: 0,
+                duration: 0.6,
+                ease: "bounce.out",
+              })
+              .from(this.DOM.marker, {
+                scale: 0,
+                y: 8,
+                duration: 0.2,
+                ease: "power4.out",
+              });
+          });
+        }
+
+        generateNumbers() {
+          const steps = this.getStepValues();
+          this.DOM.numbersInner.innerHTML = steps
+            .map(
+              (value) =>
+                `<span class="track_numbers" style="left: ${
+                  (value / 100) * 100
+                }%">${value}</span>`
+            )
+            .join("");
+        }
+
+        updateActiveNumber(value) {
+          const numbers =
+            this.DOM.numbersInner.querySelectorAll(".track_numbers");
+          numbers.forEach((number) => {
+            number.classList.remove("active");
+            if (parseInt(number.textContent) === value) {
+              number.classList.add("active");
+            }
+          });
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const sliderElement = document.querySelector(".pricing_model-range");
+        if (sliderElement) {
+          new RangeSlider(sliderElement);
+        }
+      });
+    </script>
+  </body>
+</html>
